@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>CMS<span>.</span></h2>
+        <p class="subtitle">CAMPUS MANAGEMENT</p>
+
+        <nav>
+            <a href="#" class="active" onclick="showSection('dashboard', this)">Dashboard</a>
+            <a href="#" onclick="showSection('complaints', this)">Register Complaint</a>
+            <a href="#" onclick="showSection('reports', this)">All Complaints</a>
+            <a href="#" onclick="showSection('notifications', this)">Notifications</a>
+            <a href="#" onclick="showSection('feedback', this)">Feedback</a>
+            <a href="#" onclick="showSection('analytics', this); loadAnalytics()">Analytics & Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Campus Management System</p>
+            <small>Admin Panel</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Campus Dashboard</h2>
+                <p>Welcome to Campus Management System</p>
+            </div>
+            <div class="admin-profile">ADMIN</div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="content-section">
+            <h2>Overview</h2>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Complaints</h3>
+                    <h1 id="totalCount">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <h1 id="pendingCount">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>In Progress</h3>
+                    <h1 id="progressCount">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Resolved</h3>
+                    <h1 id="resolvedCount">0</h1>
+                </div>
+            </div>
+
+            <div class="welcome-card">
+                <h2>Campus Complaint Management</h2>
+                <p>Manage student complaints, assign domain incharges,
+                monitor resolutions and generate reports.</p>
+            </div>
+        </section>
+
+        <!-- REGISTER COMPLAINT -->
+        <section id="complaints" class="content-section hidden">
+            <h2>Register a Complaint</h2>
+
+            <form id="complaintForm">
+                <input type="text" name="student" placeholder="Student Name" required>
+                <input type="text" name="usn" placeholder="USN" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+
+                <select name="department" required>
+                    <option value="">Select Department</option>
+                    <option>Computer Science</option>
+                    <option>Information Science</option>
+                    <option>Electronics</option>
+                    <option>Mechanical</option>
+                    <option>Civil</option>
+                </select>
+<select name="category" required>
+    <option value="">Select Complaint Category</option>
+    <option>Lab</option>
+    <option>Library</option>
+    <option>Hostel</option>
+    <option>Bus</option>
+    <option>Electricity</option>
+    <option>Water</option>
+    <option>Cleanliness (Xerox and Record)</option>
+    <option>Other</option>
+</select>
+                
+
+                <input type="text" name="location" placeholder="Complaint Location" required>
+
+                <textarea name="description" placeholder="Describe your complaint..." required></textarea>
+
+                <button type="submit">Submit Complaint</button>
+            </form>
+        </section>
+
+        <!-- ALL COMPLAINTS -->
+        <section id="reports" class="content-section hidden">
+    <h2>Complaint Management</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>USN</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+                    <th>Category</th>
+                    <th>Registered Date</th>
+                    <th>Domain Incharge</th>
+                    <th>Status</th>
+                    <th>Solved Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="complaintTable">
+                <tr>
+                    <td colspan="11">No complaints registered yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+        
+
+        
+<!-- NOTIFICATIONS -->
+<section id="notifications" class="content-section hidden">
+
+    <h2>Notifications</h2>
+
+    <div id="notificationsList" class="welcome-card">
+        <p>Loading notifications...</p>
+    </div>
+
+</section>
+
+
+        <!-- FEEDBACK -->
+        <section id="feedback" class="content-section hidden">
+
+    <h2>Student Feedback</h2>
+
+    <div class="welcome-card">
+        <h2>We Value Your Feedback!</h2>
+        <p>Help us improve campus facilities and complaint resolution.</p>
+    </div>
+
+    <form id="feedbackForm">
+
+        <input
+            type="number"
+            name="complaint_id"
+            placeholder="Complaint ID"
+            min="1"
+            required
+        >
+
+        <input
+            type="text"
+            name="usn"
+            placeholder="Enter your USN"
+            required
+        >
+
+        <select name="rating" required>
+            <option value="">Select Rating</option>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Very Good</option>
+            <option value="3">3 - Good</option>
+            <option value="2">2 - Average</option>
+            <option value="1">1 - Poor</option>
+        </select>
+
+        <textarea
+            name="comments"
+            placeholder="Write your feedback..."
+            required
+        ></textarea>
+
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+
+</section>
+
+        <!-- ANALYTICS -->
+        <!-- ANALYTICS DASHBOARD -->
+<section id="analytics" class="content-section hidden">
+
+    <div class="analytics-header">
+        <div>
+            <h2>Analytics & Reports</h2>
+            <p>Campus complaint performance overview</p>
+        </div>
+
+        <button onclick="loadAnalytics()">Refresh Data</button>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Complaints</h3>
+            <h1 id="analyticsTotal">0</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <h1 id="analyticsPending">0</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>In Progress</h3>
+            <h1 id="analyticsProgress">0</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Resolved</h3>
+            <h1 id="analyticsResolved">0</h1>
+        </div>
+
+    </div>
+
+    <!-- RESOLUTION RATE -->
+    <div class="welcome-card">
+        <h3>Resolution Performance</h3>
+
+        <h1 id="resolutionRate">0%</h1>
+
+        <div class="progress-track">
+            <div id="resolutionBar" class="progress-fill"></div>
+        </div>
+
+        <p>Percentage of complaints successfully resolved.</p>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="analytics-grid">
+
+        <div class="welcome-card chart-card">
+            <h3>Category-wise Complaints</h3>
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+        <div class="welcome-card chart-card">
+            <h3>Department-wise Complaints</h3>
+            <canvas id="departmentChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- PDF REPORTS -->
+    <div class="welcome-card report-card">
+
+        <h3>Download Reports</h3>
+
+        <p>Generate official campus complaint reports.</p>
+
+        <div class="report-buttons">
+
+            <a href="/resolution-report" target="_blank">
+                Download Resolution Report PDF
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
