@@ -13,15 +13,19 @@ from incharge_emails import DOMAIN_INCHARGE_EMAILS
 
 app = Flask(__name__)
 
+
 # =====================================
 # DATABASE CONFIGURATION
 # =====================================
 
-DATABASE = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)),
-    "database",
-    "campus.db"
-)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+DATABASE_DIR = os.path.join(BASE_DIR, "database")
+
+os.makedirs(DATABASE_DIR, exist_ok=True)
+
+DATABASE = os.path.join(DATABASE_DIR, "campus.db")
+
 
 COMPLAINT_CATEGORIES = [
     "Lab",
